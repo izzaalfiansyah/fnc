@@ -1,7 +1,21 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"net/http"
+
+	"lentera/core"
+	"lentera/util"
+	"lentera/util/log"
+)
 
 func main() {
-	fmt.Println("testing")
+	util.Lifespan()
+
+	_, engine := core.LoadRouter()
+	portAddr := fmt.Sprintf(":%d", core.Env.App.Port)
+
+	log.Logger.Info(fmt.Sprintf("Application running at http://localhost%s", portAddr))
+
+	http.ListenAndServe(portAddr, engine)
 }
