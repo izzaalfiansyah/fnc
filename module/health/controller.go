@@ -1,0 +1,33 @@
+package health
+
+import (
+	"context"
+	"net/http"
+
+	"lentera/util/api"
+
+	"github.com/danielgtaylor/huma/v2"
+)
+
+type HealthController struct {
+	service HealthService
+}
+
+func (controller *HealthController) CheckHealth(c context.Context, _ *struct{}) (*api.Response[api.ResponseSuccess[*HealthResponse]], error) {
+	res := controller.service.CheckHealth()
+	return api.SendSucess("Status health fetched", res), nil
+}
+
+func RegisterRoute(app huma.API) {
+	tags := []string{"Health"}
+
+	c := new(HealthController)
+	r := huma.NewGroup(app, "/health")
+
+	huma.Register(r, huma.Operation{
+		Method:  http.MethodGet,
+		Path:    "/",
+		Tags:    tags,
+		Summary: "Check Health",
+	}, c.CheckHealth)
+}
