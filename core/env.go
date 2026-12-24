@@ -20,9 +20,15 @@ type log struct {
 	Level slog.Leveler
 }
 
+type user struct {
+	Email    string
+	Password string
+}
+
 type EnvConfig struct {
-	App app
-	Log log
+	App  app
+	Log  log
+	User user
 }
 
 var Env EnvConfig = EnvConfig{
@@ -34,6 +40,7 @@ var Env EnvConfig = EnvConfig{
 	Log: log{
 		Level: slog.LevelInfo,
 	},
+	User: user{},
 }
 
 func setStringEnv(key string, target *string) {
@@ -77,4 +84,7 @@ func LoadEnv() {
 	setIntEnv("APP_PORT", &Env.App.Port)
 
 	setLogLevelEnv("LOG_LEVEL", &Env.Log.Level)
+
+	setStringEnv("USER_EMAIL", &Env.User.Email)
+	setStringEnv("USER_PASSWORD", &Env.User.Password)
 }

@@ -3,6 +3,7 @@ package core
 import (
 	"io"
 
+	"lentera/module/auth"
 	"lentera/module/health"
 
 	"github.com/danielgtaylor/huma/v2"
@@ -24,6 +25,7 @@ func LoadRouter() (huma.API, *gin.Engine) {
 	app := humagin.New(engine, config)
 
 	health.RegisterRoute(app)
+	auth.RegisterRoute(app, Env.User.Email, Env.User.Password)
 
 	return app, engine
 }
