@@ -1,8 +1,8 @@
 package util
 
 import (
-	"lentera/core"
-	"lentera/util/log"
+	"fnc/core"
+	"fnc/util/log"
 )
 
 func Lifespan() {

@@ -3,8 +3,8 @@ package core
 import (
 	"io"
 
-	"lentera/module/auth"
-	"lentera/module/health"
+	"fnc/module/auth"
+	"fnc/module/health"
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humagin"

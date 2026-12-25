@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"os"
 
-	"lentera/core"
+	"fnc/core"
 )
 
 var Logger *slog.Logger

@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"net/http"
 
-	"lentera/core"
-	"lentera/util"
-	"lentera/util/log"
+	"fnc/core"
+	"fnc/util"
+	"fnc/util/log"
 )
 
 func main() {

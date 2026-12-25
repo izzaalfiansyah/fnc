@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"lentera/util/api"
+	"fnc/util/api"
 
 	"github.com/danielgtaylor/huma/v2"
 )

@@ -33,7 +33,7 @@ type EnvConfig struct {
 
 var Env EnvConfig = EnvConfig{
 	App: app{
-		Name:    "Lentera",
+		Name:    "FNC",
 		Version: "0.1.0",
 		Port:    8000,
 	},
