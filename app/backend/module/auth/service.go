@@ -1,31 +1,36 @@
 package auth
 
 import (
+	"context"
 	"errors"
 	"time"
 
+	"fnc/db"
+	"fnc/util/password"
+
 	"github.com/golang-jwt/jwt/v5"
+	"gorm.io/gorm"
 )
 
-type AuthService struct {
-	Email    string
-	Password string
-}
+type AuthService struct{}
 
 func (service *AuthService) Login(params *LoginParams) (*AuthResponse, error) {
-	if params.Email != service.Email || params.Password != service.Password {
+	ctx := context.Background()
+	user, err := gorm.G[db.User](db.Client).Where("email = ?", params.Email).First(ctx)
+	if err != nil {
 		return nil, errors.New("Invalid credentials")
 	}
 
-	userID := 1
+	if !password.Verify(user.Password, params.Password) {
+		return nil, errors.New("Invalid credentials")
+	}
 
 	now := time.Now()
 	accessPayload := jwt.MapClaims{
-		"sub":   userID,
-		"email": service.Email,
-		"typ":   "access",
-		"iat":   now.Unix(),
-		"exp":   now.Add(15 * time.Minute).Unix(),
+		"sub": user.ID,
+		"typ": "access",
+		"iat": now.Unix(),
+		"exp": now.Add(15 * time.Minute).Unix(),
 	}
 
 	accessToken, err := GenerateToken(AccessTokenKey, accessPayload)
@@ -34,11 +39,10 @@ func (service *AuthService) Login(params *LoginParams) (*AuthResponse, error) {
 	}
 
 	refreshPayload := jwt.MapClaims{
-		"sub":   userID,
-		"email": service.Email,
-		"typ":   "refresh",
-		"iat":   now.Unix(),
-		"exp":   now.Add(24 * time.Hour * 7).Unix(),
+		"sub": user.ID,
+		"typ": "refresh",
+		"iat": now.Unix(),
+		"exp": now.Add(24 * time.Hour * 7).Unix(),
 	}
 
 	refreshToken, err := GenerateToken(RefreshTokenKey, refreshPayload)

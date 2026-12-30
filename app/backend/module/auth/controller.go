@@ -25,8 +25,6 @@ func (controller *AuthController) Login(c context.Context, req *api.Request[Logi
 func RegisterRoute(app huma.API, email string, password string) {
 	tags := []string{"Authentication"}
 	c := new(AuthController)
-	c.service.Email = email
-	c.service.Password = password
 	r := huma.NewGroup(app, "/auth")
 
 	huma.Register(r, huma.Operation{

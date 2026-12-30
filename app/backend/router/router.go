@@ -1,8 +1,9 @@
-package core
+package router
 
 import (
 	"io"
 
+	"fnc/core"
 	"fnc/module/auth"
 	"fnc/module/health"
 
@@ -18,14 +19,14 @@ func LoadRouter() (huma.API, *gin.Engine) {
 	engine := gin.Default()
 	engine.Use(gin.Recovery())
 
-	config := huma.DefaultConfig(Env.App.Name, Env.App.Version)
+	config := huma.DefaultConfig(core.Env.App.Name, core.Env.App.Version)
 	config.CreateHooks = nil
 	config.DocsRenderer = huma.DocsRendererScalar
 
 	app := humagin.New(engine, config)
 
 	health.RegisterRoute(app)
-	auth.RegisterRoute(app, Env.User.Email, Env.User.Password)
+	auth.RegisterRoute(app, core.Env.User.Email, core.Env.User.Password)
 
 	return app, engine
 }
