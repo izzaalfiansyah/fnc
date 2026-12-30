@@ -14,6 +14,7 @@ type app struct {
 	Name    string
 	Version string
 	Port    int
+	Env     string
 }
 
 type log struct {
@@ -25,10 +26,19 @@ type user struct {
 	Password string
 }
 
+type db struct {
+	Host     string
+	Port     int
+	User     string
+	Password string
+	Name     string
+}
+
 type EnvConfig struct {
 	App  app
 	Log  log
 	User user
+	DB   db
 }
 
 var Env EnvConfig = EnvConfig{
@@ -40,7 +50,6 @@ var Env EnvConfig = EnvConfig{
 	Log: log{
 		Level: slog.LevelInfo,
 	},
-	User: user{},
 }
 
 func setStringEnv(key string, target *string) {
@@ -81,10 +90,21 @@ func LoadEnv() {
 
 	setStringEnv("APP_NAME", &Env.App.Name)
 	setStringEnv("APP_VERSION", &Env.App.Version)
+	setStringEnv("APP_ENV", &Env.App.Env)
 	setIntEnv("APP_PORT", &Env.App.Port)
 
 	setLogLevelEnv("LOG_LEVEL", &Env.Log.Level)
 
 	setStringEnv("USER_EMAIL", &Env.User.Email)
 	setStringEnv("USER_PASSWORD", &Env.User.Password)
+
+	setStringEnv("DB_HOST", &Env.DB.Host)
+	setIntEnv("DB_PORT", &Env.DB.Port)
+	setStringEnv("DB_USER", &Env.DB.User)
+	setStringEnv("DB_PASSWORD", &Env.DB.Password)
+	setStringEnv("DB_NAME", &Env.DB.Name)
+}
+
+func IsDevelopment() bool {
+	return !strings.Contains(Env.App.Env, "prod")
 }

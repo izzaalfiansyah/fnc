@@ -3,4 +3,4 @@
 !.env.example
 tmp/
 build/
-
+.DS_Store
