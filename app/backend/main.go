@@ -4,19 +4,19 @@ import (
 	"fmt"
 	"net/http"
 
-	"fnc/core"
-	"fnc/router"
+	"fnc/core/config"
+	"fnc/core/logger"
+	"fnc/core/router"
 	"fnc/util"
-	"fnc/util/log"
 )
 
 func main() {
 	util.Lifespan()
 
 	_, engine := router.LoadRouter()
-	portAddr := fmt.Sprintf(":%d", core.Env.App.Port)
+	portAddr := fmt.Sprintf(":%d", config.App.Port)
 
-	log.Logger.Info(fmt.Sprintf("Application running at http://localhost%s", portAddr))
+	logger.Info(fmt.Sprintf("Application running at http://localhost%s", portAddr))
 
 	http.ListenAndServe(portAddr, engine)
 }

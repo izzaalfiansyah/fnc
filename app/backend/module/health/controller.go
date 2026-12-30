@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 
+	"fnc/core/contract"
 	"fnc/util/api"
 
 	"github.com/danielgtaylor/huma/v2"
@@ -13,7 +14,7 @@ type HealthController struct {
 	service HealthService
 }
 
-func (controller *HealthController) CheckHealth(c context.Context, _ *struct{}) (*api.Response[api.ResponseSuccess[*HealthResponse]], error) {
+func (controller *HealthController) CheckHealth(c context.Context, _ *struct{}) (*contract.Response[contract.ResponseSuccess[*HealthResponse]], error) {
 	res := controller.service.CheckHealth()
 	return api.SendSucess("Status health fetched", res), nil
 }

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"fnc/core"
+	"fnc/core/config"
 	"fnc/db"
 	"fnc/util/password"
 
@@ -20,14 +20,14 @@ func (seeder *UserSeeder) Name() string {
 func (seeder *UserSeeder) Run(client *gorm.DB) error {
 	ctx := context.Background()
 
-	password, err := password.Hash(core.Env.User.Password)
+	password, err := password.Hash(config.User.Password)
 	if err != nil {
 		return err
 	}
 
 	newUser := db.User{
 		Name:            "FNC",
-		Email:           core.Env.User.Email,
+		Email:           config.User.Email,
 		Password:        password,
 		EmailVerifiedAt: time.Now(),
 	}

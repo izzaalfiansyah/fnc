@@ -1,4 +1,4 @@
-package core
+package config
 
 import (
 	"fmt"
@@ -41,16 +41,12 @@ type EnvConfig struct {
 	DB   db
 }
 
-var Env EnvConfig = EnvConfig{
-	App: app{
-		Name:    "FNC",
-		Version: "0.1.0",
-		Port:    8000,
-	},
-	Log: log{
-		Level: slog.LevelInfo,
-	},
-}
+var (
+	App  app
+	Log  log
+	DB   db
+	User user
+)
 
 func setStringEnv(key string, target *string) {
 	if value := os.Getenv(key); value != "" {
@@ -88,23 +84,23 @@ func LoadEnv() {
 		fmt.Println(".env file not found")
 	}
 
-	setStringEnv("APP_NAME", &Env.App.Name)
-	setStringEnv("APP_VERSION", &Env.App.Version)
-	setStringEnv("APP_ENV", &Env.App.Env)
-	setIntEnv("APP_PORT", &Env.App.Port)
+	setStringEnv("APP_NAME", &App.Name)
+	setStringEnv("APP_VERSION", &App.Version)
+	setStringEnv("APP_ENV", &App.Env)
+	setIntEnv("APP_PORT", &App.Port)
 
-	setLogLevelEnv("LOG_LEVEL", &Env.Log.Level)
+	setLogLevelEnv("LOG_LEVEL", &Log.Level)
 
-	setStringEnv("USER_EMAIL", &Env.User.Email)
-	setStringEnv("USER_PASSWORD", &Env.User.Password)
+	setStringEnv("USER_EMAIL", &User.Email)
+	setStringEnv("USER_PASSWORD", &User.Password)
 
-	setStringEnv("DB_HOST", &Env.DB.Host)
-	setIntEnv("DB_PORT", &Env.DB.Port)
-	setStringEnv("DB_USER", &Env.DB.User)
-	setStringEnv("DB_PASSWORD", &Env.DB.Password)
-	setStringEnv("DB_NAME", &Env.DB.Name)
+	setStringEnv("DB_HOST", &DB.Host)
+	setIntEnv("DB_PORT", &DB.Port)
+	setStringEnv("DB_USER", &DB.User)
+	setStringEnv("DB_PASSWORD", &DB.Password)
+	setStringEnv("DB_NAME", &DB.Name)
 }
 
 func IsDevelopment() bool {
-	return !strings.Contains(Env.App.Env, "prod")
+	return !strings.Contains(App.Env, "prod")
 }

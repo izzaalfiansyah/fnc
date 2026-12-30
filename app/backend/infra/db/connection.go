@@ -3,7 +3,7 @@ package db
 import (
 	"fmt"
 
-	"fnc/core"
+	"fnc/core/config"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -15,7 +15,7 @@ var Client *gorm.DB
 func LoadDB() {
 	var err error
 
-	dsn := fmt.Sprintf("postgres://%s:%s@%s:%d/%s", core.Env.DB.User, core.Env.DB.Password, core.Env.DB.Host, core.Env.DB.Port, core.Env.DB.Name)
+	dsn := fmt.Sprintf("postgres://%s:%s@%s:%d/%s", config.DB.User, config.DB.Password, config.DB.Host, config.DB.Port, config.DB.Name)
 	Client, err = gorm.Open(postgres.New(postgres.Config{
 		DSN: dsn,
 	}), &gorm.Config{

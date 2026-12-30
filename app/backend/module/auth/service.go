@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"fnc/db"
+	"fnc/infra/db"
 	"fnc/util/password"
 
 	"github.com/golang-jwt/jwt/v5"

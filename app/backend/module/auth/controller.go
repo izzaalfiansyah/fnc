@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 
+	"fnc/core/contract"
 	"fnc/util/api"
 
 	"github.com/danielgtaylor/huma/v2"
@@ -13,7 +14,7 @@ type AuthController struct {
 	service AuthService
 }
 
-func (controller *AuthController) Login(c context.Context, req *api.Request[LoginParams]) (*api.Response[api.ResponseSuccess[*AuthResponse]], error) {
+func (controller *AuthController) Login(c context.Context, req *contract.Request[LoginParams]) (*contract.Response[contract.ResponseSuccess[*AuthResponse]], error) {
 	res, err := controller.service.Login(&req.Body)
 	if err != nil {
 		return nil, huma.Error401Unauthorized(err.Error())
@@ -22,7 +23,7 @@ func (controller *AuthController) Login(c context.Context, req *api.Request[Logi
 	return api.SendSucess("Login successfully", res), nil
 }
 
-func RegisterRoute(app huma.API, email string, password string) {
+func RegisterRoute(app huma.API) {
 	tags := []string{"Authentication"}
 	c := new(AuthController)
 	r := huma.NewGroup(app, "/auth")

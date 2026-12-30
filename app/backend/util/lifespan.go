@@ -1,13 +1,13 @@
 package util
 
 import (
-	"fnc/core"
+	"fnc/core/config"
+	"fnc/core/logger"
 	"fnc/db"
-	"fnc/util/log"
 )
 
 func Lifespan() {
-	core.LoadEnv()
+	config.LoadEnv()
 	db.LoadDB()
-	log.LoadLogger()
+	logger.LoadLogger()
 }
