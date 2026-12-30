@@ -3,6 +3,8 @@ package db
 import (
 	"time"
 	"uuid"
+
+	"gorm.io/gorm"
 )
 
 type PaymentMethod string
@@ -29,8 +31,8 @@ type User struct {
 	Password        string    `gorm:"unique;not null"`
 	Name            string    `gorm:"not null"`
 	EmailVerifiedAt time.Time `gorm:"column:emailVerifiedAt;type:timestamptz"`
-	CreatedAt       time.Time `gorm:"column:createdAt;autoCreateTime"`
-	UpdatedAt       time.Time `gorm:"column:updatedAt;autoUpdateTime"`
+	CreatedAt       time.Time `gorm:"column:createdAt"`
+	UpdatedAt       time.Time `gorm:"column:updatedAt"`
 }
 
 type Unit struct {
@@ -42,8 +44,8 @@ type Unit struct {
 type Category struct {
 	ID        int       `gorm:"primarykey;not null;autoIncrement"`
 	Name      string    `gorm:"not null"`
-	CreatedAt time.Time `gorm:"column:createdAt;autoCreateTime"`
-	UpdatedAt time.Time `gorm:"column:updatedAt;autoUpdateTime"`
+	CreatedAt time.Time `gorm:"column:createdAt"`
+	UpdatedAt time.Time `gorm:"column:updatedAt"`
 }
 
 type Product struct {
@@ -56,11 +58,11 @@ type Product struct {
 	Category   Category
 	Units      []ProductUnit
 	Stocks     []ProductStock
-	CostPrice  float64   `gorm:"column:costPrice;type:float8;not null"`
-	SellPrice  float64   `gorm:"column:sellPrice;type:float8;not null"`
-	CreatedAt  time.Time `gorm:"column:createdAt;autoCreateTime"`
-	UpdatedAt  time.Time `gorm:"column:updatedAt;autoUpdateTime"`
-	DeletedAt  time.Time `gorm:"column:deletedAt"`
+	CostPrice  float64        `gorm:"column:costPrice;type:float8;not null"`
+	SellPrice  float64        `gorm:"column:sellPrice;type:float8;not null"`
+	CreatedAt  time.Time      `gorm:"column:createdAt"`
+	UpdatedAt  time.Time      `gorm:"column:updatedAt"`
+	DeletedAt  gorm.DeletedAt `gorm:"column:deletedAt"`
 }
 
 type ProductUnit struct {
@@ -72,16 +74,16 @@ type ProductUnit struct {
 	IsBase            int       `gorm:"column:isBase;type:boolean;not null"`
 	ConversionFactors float64   `gorm:"column:conversionFactors;type:float8;not null;default:1"`
 	SellPrice         float64   `gorm:"column:sellPrice;type:float8;not null"`
-	CreatedAt         time.Time `gorm:"column:createdAt;autoCreateTime"`
-	UpdatedAt         time.Time `gorm:"column:updatedAt;autoUpdateTime"`
+	CreatedAt         time.Time `gorm:"column:createdAt"`
+	UpdatedAt         time.Time `gorm:"column:updatedAt"`
 }
 
 type ProductStock struct {
 	ID        int       `gorm:"primaryKey;not null;autoIncrement"`
 	ProductID uuid.UUID `gorm:"column:productId;not null;foreignKey:Product;references:ID;constraint:onDelete:CASCADE"`
 	Product   Product
-	CreatedAt time.Time `gorm:"column:createdAt;autoCreateTime"`
-	UpdatedAt time.Time `gorm:"column:updatedAt;autoUpdateTime"`
+	CreatedAt time.Time `gorm:"column:createdAt"`
+	UpdatedAt time.Time `gorm:"column:updatedAt"`
 }
 
 type Sale struct {
@@ -98,8 +100,9 @@ type Sale struct {
 	PaymentStatus PaymentStatus `gorm:"column:paymentStatus"`
 	Notes         string
 	Items         []SaleItem
-	CreatedAt     time.Time `gorm:"column:createdAt;autoCreateTime"`
-	UpdatedAt     time.Time `gorm:"column:updatedAt;autoUpdateTime"`
+	CreatedAt     time.Time      `gorm:"column:createdAt"`
+	UpdatedAt     time.Time      `gorm:"column:updatedAt"`
+	DeletedAt     gorm.DeletedAt `gorm:"column:deletedAt"`
 }
 
 type SaleItem struct {
