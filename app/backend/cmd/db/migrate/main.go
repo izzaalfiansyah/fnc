@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"fnc/db"
-	"fnc/util"
+	"fnc/infra/db"
+	"fnc/shared/util"
 
 	"gorm.io/gorm"
 )

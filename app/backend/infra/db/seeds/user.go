@@ -5,8 +5,8 @@ import (
 	"time"
 
 	"fnc/core/config"
-	"fnc/db"
-	"fnc/util/password"
+	"fnc/infra/db"
+	"fnc/shared/util/password"
 
 	"gorm.io/gorm"
 )
