@@ -3,7 +3,7 @@ package util
 import (
 	"fnc/core/config"
 	"fnc/core/logger"
-	"fnc/db"
+	"fnc/infra/db"
 )
 
 func Lifespan() {

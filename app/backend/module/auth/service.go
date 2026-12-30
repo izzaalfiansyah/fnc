@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"fnc/infra/db"
-	"fnc/util/password"
+	"fnc/shared/util/password"
 
 	"github.com/golang-jwt/jwt/v5"
 	"gorm.io/gorm"

@@ -7,7 +7,7 @@ import (
 	"fnc/core/config"
 	"fnc/core/logger"
 	"fnc/core/router"
-	"fnc/util"
+	"fnc/shared/util"
 )
 
 func main() {

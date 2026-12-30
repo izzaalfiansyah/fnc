@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"fnc/core/contract"
-	"fnc/util/api"
+	"fnc/shared/util/api"
 
 	"github.com/danielgtaylor/huma/v2"
 )
@@ -20,7 +20,7 @@ func (controller *AuthController) Login(c context.Context, req *contract.Request
 		return nil, huma.Error401Unauthorized(err.Error())
 	}
 
-	return api.SendSucess("Login successfully", res), nil
+	return api.SendSuccess("Login successfully", res), nil
 }
 
 func RegisterRoute(app huma.API) {

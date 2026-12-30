@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"fnc/core/contract"
-	"fnc/util/api"
+	"fnc/shared/util/api"
 
 	"github.com/danielgtaylor/huma/v2"
 )
@@ -16,7 +16,7 @@ type HealthController struct {
 
 func (controller *HealthController) CheckHealth(c context.Context, _ *struct{}) (*contract.Response[contract.ResponseSuccess[*HealthResponse]], error) {
 	res := controller.service.CheckHealth()
-	return api.SendSucess("Status health fetched", res), nil
+	return api.SendSuccess("Status health fetched", res), nil
 }
 
 func RegisterRoute(app huma.API) {
