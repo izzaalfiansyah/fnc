@@ -4,6 +4,7 @@ import (
 	"io"
 
 	"fnc/core/config"
+	"fnc/core/middleware"
 	"fnc/module/auth"
 	"fnc/module/health"
 
@@ -12,12 +13,19 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+func registerMiddleware(engine *gin.Engine) {
+	engine.Use(middleware.CorsMiddleware())
+	engine.Use(middleware.LogMiddleware())
+}
+
 func LoadRouter() (huma.API, *gin.Engine) {
 	gin.SetMode(gin.ReleaseMode)
 	gin.DefaultWriter = io.Discard
 
 	engine := gin.Default()
 	engine.Use(gin.Recovery())
+
+	registerMiddleware(engine)
 
 	cfg := huma.DefaultConfig(config.App.Name, config.App.Version)
 	cfg.CreateHooks = nil
