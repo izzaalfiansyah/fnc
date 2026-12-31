@@ -2,6 +2,7 @@
   import "./layout.css";
   import favicon from "#lib/assets/favicon.svg";
   import type { LayoutProps } from "./$types";
+  import ThemeProvider from "#lib/context/theme.svelte";
 
   let { children }: LayoutProps = $props();
 </script>
@@ -10,4 +11,6 @@
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<ThemeProvider>
+  {@render children()}
+</ThemeProvider>
