@@ -28,7 +28,7 @@
 
   const navs: GroupMenu[] = [
     {
-      title: "Master Data",
+      title: "Data Master",
       menus: [
         {
           title: "Data Produk",
