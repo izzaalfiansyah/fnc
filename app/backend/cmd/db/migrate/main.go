@@ -19,6 +19,8 @@ func migrateDB(client *gorm.DB) error {
 		&db.ProductStock{},
 		&db.Sale{},
 		&db.SaleItem{},
+		&db.Purchase{},
+		&db.PurchaseItem{},
 	)
 	if err != nil {
 		return err

@@ -25,6 +25,13 @@ const (
 	PaymentStatusRefunded PaymentStatus = "refunded"
 )
 
+type DeliveryMethod string
+
+const (
+	DeliveryMethodPickup   DeliveryMethod = "pickup"
+	DeliveryMethodDelivery DeliveryMethod = "delivery"
+)
+
 type User struct {
 	ID              uuid.UUID `gorm:"type:uuid;primaryKey;not null"`
 	Email           string    `gorm:"unique;not null"`
@@ -87,22 +94,25 @@ type ProductStock struct {
 }
 
 type Sale struct {
-	ID            uuid.UUID     `gorm:"type:uuid;primaryKey;not null;"`
-	InvoiceNumber string        `gorm:"column:invoiceNumber;not null;unique"`
-	SaleDate      time.Time     `gorm:"column:saleDate;type:date;not null"`
-	Subtotal      float64       `gorm:"type:float8;not null"`
-	Discount      float64       `gorm:"type:float8;min:0;max:100;"`
-	Tax           float64       `gorm:"type:float8"`
-	Total         float64       `gorm:"type:float8;not null"`
-	PaidAmount    float64       `gorm:"column:paidAmount;type:float8;not null"`
-	ChangeAmount  float64       `gorm:"column:changeAmount;type:float8;not null"`
-	PaymentMethod PaymentMethod `gorm:"column:paymentMethod"`
-	PaymentStatus PaymentStatus `gorm:"column:paymentStatus"`
-	Notes         string
-	Items         []SaleItem
-	CreatedAt     time.Time      `gorm:"column:createdAt"`
-	UpdatedAt     time.Time      `gorm:"column:updatedAt"`
-	DeletedAt     gorm.DeletedAt `gorm:"column:deletedAt"`
+	ID               uuid.UUID     `gorm:"type:uuid;primaryKey;not null;"`
+	InvoiceNumber    string        `gorm:"column:invoiceNumber;not null;unique"`
+	SaleDate         time.Time     `gorm:"column:saleDate;type:date;not null;default:CURRENT_DATE"`
+	Subtotal         float64       `gorm:"type:float8;not null"`
+	Discount         float64       `gorm:"type:float8;min:0;max:100;"`
+	Tax              float64       `gorm:"type:float8"`
+	Total            float64       `gorm:"type:float8;not null"`
+	PaidAmount       float64       `gorm:"column:paidAmount;type:float8;not null"`
+	ChangeAmount     float64       `gorm:"column:changeAmount;type:float8;not null"`
+	PaymentMethod    PaymentMethod `gorm:"column:paymentMethod"`
+	PaymentStatus    PaymentStatus `gorm:"column:paymentStatus"`
+	Notes            string
+	Items            []SaleItem
+	CustomerName     string         `gorm:"column:customerName;type:varchar;size:255"`
+	CustomerLocation string         `gorm:"column:customerLocation"`
+	DeliveryMethod   DeliveryMethod `gorm:"column:deliveryMethod;type:varchar;size:255"`
+	CreatedAt        time.Time      `gorm:"column:createdAt"`
+	UpdatedAt        time.Time      `gorm:"column:updatedAt"`
+	DeletedAt        gorm.DeletedAt `gorm:"column:deletedAt"`
 }
 
 type SaleItem struct {
@@ -113,7 +123,35 @@ type SaleItem struct {
 	Product      Product
 	UnitID       int `gorm:"column:unitId;not null;foreignKey:ProductUnit;references:ID;constraint:onDelete:SET NULL"`
 	Unit         ProductUnit
-	Quantity     float64 `gorm:"type:float8;not null"`
+	UnitQuantity float64 `gorm:"column:unitQuantity;type:float8;not null"`
+	BaseQuantity float64 `gorm:"column:baseQuantity;type:float8;not null"`
+	UnitPrice    float64 `gorm:"column:unitPrice;type:float8;not null"`
+	Subtotal     float64 `gorm:"type:float8;not null"`
+}
+
+type Purchase struct {
+	ID           uuid.UUID `gorm:"type:uuid;primaryKey;not null;"`
+	PurchaseDate time.Time `gorm:"column:saleDate;type:date;not null;default:CURRENT_DATE"`
+	Subtotal     float64   `gorm:"type:float8;not null"`
+	Discount     float64   `gorm:"type:float8;min:0;max:100;"`
+	Tax          float64   `gorm:"type:float8"`
+	Total        float64   `gorm:"type:float8;not null"`
+	Notes        string
+	Items        []PurchaseItem
+	CreatedAt    time.Time      `gorm:"column:createdAt"`
+	UpdatedAt    time.Time      `gorm:"column:updatedAt"`
+	DeletedAt    gorm.DeletedAt `gorm:"column:deletedAt"`
+}
+
+type PurchaseItem struct {
+	ID           int       `gorm:"primaryKey;not null"`
+	PurchaseID   uuid.UUID `gorm:"column:purchaseId;not null;foreignKey:Purchase;references:ID;constraint:onDelete:CASCADE"`
+	Purchase     Purchase
+	ProductID    uuid.UUID `gorm:"column:productId;not null;foreignKey:Product;references:ID;constraint:onDelete:SET NULL"`
+	Product      Product
+	UnitID       int `gorm:"column:unitId;not null;foreignKey:ProductUnit;references:ID;constraint:onDelete:SET NULL"`
+	Unit         ProductUnit
+	UnitQuantity float64 `gorm:"column:unitQuantity;type:float8;not null"`
 	BaseQuantity float64 `gorm:"column:baseQuantity;type:float8;not null"`
 	UnitPrice    float64 `gorm:"column:unitPrice;type:float8;not null"`
 	Subtotal     float64 `gorm:"type:float8;not null"`
