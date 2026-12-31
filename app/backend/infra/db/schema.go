@@ -32,6 +32,16 @@ const (
 	DeliveryMethodDelivery DeliveryMethod = "delivery"
 )
 
+type StockMovementType string
+
+const (
+	StockMovementPurchase   StockMovementType = "purchase"
+	StockMovementSale       StockMovementType = "sale"
+	StockMovementAdjustment StockMovementType = "adjustment"
+	StockMovementReturn     StockMovementType = "return"
+	StockMovementInitial    StockMovementType = "initial"
+)
+
 type User struct {
 	ID              uuid.UUID `gorm:"type:uuid;primaryKey;not null"`
 	Email           string    `gorm:"unique;not null"`
@@ -86,11 +96,16 @@ type ProductUnit struct {
 }
 
 type ProductStock struct {
-	ID        int       `gorm:"primaryKey;not null;autoIncrement"`
-	ProductID uuid.UUID `gorm:"column:productId;not null;foreignKey:Product;references:ID;constraint:onDelete:CASCADE"`
-	Product   Product
-	CreatedAt time.Time `gorm:"column:createdAt"`
-	UpdatedAt time.Time `gorm:"column:updatedAt"`
+	ID          int       `gorm:"primaryKey;not null;autoIncrement"`
+	ProductID   uuid.UUID `gorm:"column:productId;not null;foreignKey:Product;references:ID;constraint:onDelete:CASCADE"`
+	Product     Product
+	Type        StockMovementType `gorm:"column:movementType;type:varchar;size:255"`
+	Quantity    float64           `gorm:"type:float8;not null"`
+	StockBefore float64           `gorm:"column:stockBefore;type:float8;not null"`
+	StockAfter  float64           `gorm:"column:stockAfter;type:float8;not null"`
+	Notes       string
+	CreatedAt   time.Time `gorm:"column:createdAt"`
+	UpdatedAt   time.Time `gorm:"column:updatedAt"`
 }
 
 type Sale struct {
