@@ -275,12 +275,13 @@ Example:
 
 ```svelte
 <script lang="ts">
-  import { Search, Plus } from 'lucide-svelte';
+  import { SearchIcon, PlusIcon } from 'lucide-svelte';
+  import { Button } from '$lib/components/ui/button';
 </script>
 
-<button type="button" aria-label="Search">
-  <Search aria-hidden="true" size={16} />
-</button>
+<Button type="button" aria-label="Search">
+  <SearchIcon class="size-4" />
+</Button>
 ```
 
 Verify exact component prop names against the installed package version when uncertain.
