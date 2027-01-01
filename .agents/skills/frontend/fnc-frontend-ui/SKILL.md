@@ -35,4 +35,4 @@ Use the installed Lucide package (`lucide-svelte`). Import only what is used, la
 
 ## Gate
 
-Semantic HTML, visible focus, works by keyboard. Next: `fnc-table`, `fnc-form`, or `fnc-verify`.
+Semantic HTML, visible focus, works by keyboard. Next: `fnc-frontend-table`, `fnc-frontend-form`, or `fnc-frontend-verify`.

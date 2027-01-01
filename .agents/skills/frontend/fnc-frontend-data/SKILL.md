@@ -26,4 +26,4 @@ description: "API integration, TanStack Svelte Query, mutations, caching and Typ
 
 ## Gate
 
-All four states handled and cache correct after writes. Next: `fnc-ui`, `fnc-table`, or `fnc-form`.
+All four states handled and cache correct after writes. Next: `fnc-frontend-ui`, `fnc-frontend-table`, or `fnc-frontend-form`.

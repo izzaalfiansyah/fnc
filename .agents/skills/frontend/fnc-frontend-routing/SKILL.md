@@ -26,4 +26,4 @@ description: "SvelteKit routes, layouts, load functions, form actions, route gua
 
 ## Gate
 
-No secret reaches the browser and protected data is checked server-side. Next: `fnc-data` or `fnc-ui`.
+No secret reaches the browser and protected data is checked server-side. Next: `fnc-frontend-data` or `fnc-frontend-ui`.

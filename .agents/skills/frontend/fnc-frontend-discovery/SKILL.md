@@ -29,4 +29,4 @@ This layout came from a screenshot. The actual repo wins if it differs.
 
 ## Output
 
-A short note: relevant files, patterns to reuse, installed versions, data-fetching approach, unknowns. Next: the build modules chosen in `fnc-workflow`.
+A short note: relevant files, patterns to reuse, installed versions, data-fetching approach, unknowns. Next: the build modules chosen in `fnc-frontend-workflow`.

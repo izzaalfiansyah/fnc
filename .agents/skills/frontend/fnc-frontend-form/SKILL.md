@@ -8,7 +8,7 @@ description: "Forms and validation in FNC. Use for login, register, create/edit 
 ## Steps
 
 1. Find the installed form and validation libraries and an existing form; do not assume any.
-2. Choose submission: form action (`fnc-routing`) or mutation (`fnc-data`), matching the project.
+2. Choose submission: form action (`fnc-frontend-routing`) or mutation (`fnc-frontend-data`), matching the project.
 3. Build with native semantics, correct input types, and associated labels.
 4. Normalize input at one clear boundary.
 5. Show field errors and a form-level error; never raw server exceptions.
@@ -22,4 +22,4 @@ description: "Forms and validation in FNC. Use for login, register, create/edit 
 
 ## Gate
 
-Invalid, pending, server-error, and success paths all work by keyboard. Next: `fnc-verify`.
+Invalid, pending, server-error, and success paths all work by keyboard. Next: `fnc-frontend-verify`.
