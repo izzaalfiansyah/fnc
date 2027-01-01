@@ -21,6 +21,7 @@
     tableFeatures,
     type ColumnDef,
   } from "@tanstack/svelte-table";
+  import SearchInput from "#lib/components/shared/input/search-input.svelte";
 
   let data = $state<Unit[]>([
     {
@@ -107,7 +108,7 @@
   </AdminPanelHeader>
   <div class="flex flex-row gap-4 items-center justify-between">
     <div class="flex-1">
-      <Input placeholder="Cari produk" />
+      <SearchInput placeholder="Cari produk" />
     </div>
     <Button variant="outline" size="icon">
       <RefreshCwIcon class="size-4" />
