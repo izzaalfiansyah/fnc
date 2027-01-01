@@ -147,11 +147,19 @@
       {#each nav.menus as menu (menu.title)}
         <Sidebar.MenuItem>
           <a href={menu.url == "/" ? "/admin" : `/admin${menu.url}`}>
-            <Sidebar.MenuButton isActive={menu.isActive} class="cursor-pointer">
+            <Sidebar.MenuButton
+              class="cursor-pointer {menu.isActive ? 'bg-primary/10!' : ''}"
+            >
               {#if menu.icon}
-                <menu.icon class="size-4 text-muted-foreground" />
+                <menu.icon
+                  class="size-4 {menu.isActive
+                    ? 'text-primary'
+                    : 'text-muted-foreground'}"
+                />
               {/if}
-              <span>{menu.title}</span>
+              <span class={menu.isActive ? "text-primary" : ""}>
+                {menu.title}
+              </span>
             </Sidebar.MenuButton>
           </a>
         </Sidebar.MenuItem>
