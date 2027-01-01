@@ -1,11 +1,12 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import * as Sidebar from "#lib/components/ui/sidebar/index.js";
   import type { Component } from "svelte";
   import {
     ChartColumnIcon,
     ChartNoAxesCombinedIcon,
     ClipboardListIcon,
-    MaterialRollIcon,
+    LayoutDashboardIcon,
     PackageIcon,
     RulerIcon,
     ShoppingBagIcon,
@@ -19,6 +20,7 @@
     url: string;
     icon?: Component;
     items?: Menu[];
+    isActive?: boolean;
   }
 
   interface GroupMenu {
@@ -26,7 +28,35 @@
     menus: Menu[];
   }
 
-  const navs: GroupMenu[] = [
+  function p(pattern: string): boolean {
+    const path = page.url.pathname.replace("/admin", "");
+
+    if (pattern == "/" && path == "") {
+      return true;
+    } else if (
+      pattern.endsWith("*") &&
+      path.startsWith(pattern.replace("*", ""))
+    ) {
+      return true;
+    } else if (pattern == path) {
+      return true;
+    }
+
+    return false;
+  }
+
+  const navs: GroupMenu[] = $derived([
+    {
+      title: "Dashboard",
+      menus: [
+        {
+          title: "Dashboard",
+          url: "/",
+          icon: LayoutDashboardIcon,
+          isActive: p("/"),
+        },
+      ],
+    },
     {
       title: "Data Master",
       menus: [
@@ -34,16 +64,19 @@
           title: "Data Produk",
           url: "/product",
           icon: PackageIcon,
+          isActive: p("/product*"),
         },
         {
           title: "Kategori Produk",
           url: "/category",
           icon: ChartColumnIcon,
+          isActive: p("/category*"),
         },
         {
           title: "Satuan Produk",
           url: "/unit",
           icon: RulerIcon,
+          isActive: p("/unit*"),
         },
       ],
     },
@@ -54,11 +87,13 @@
           title: "Data Pembelian",
           url: "/purchase",
           icon: ShoppingBagIcon,
+          isActive: p("/purchase*"),
         },
         {
           title: "Data Penjualan",
           url: "/sale",
           icon: ShoppingCartIcon,
+          isActive: p("/sale*"),
         },
       ],
     },
@@ -67,23 +102,27 @@
       menus: [
         {
           title: "Laporan Penjualan",
-          url: "/report/sales",
+          url: "/report/sale",
           icon: ChartColumnIcon,
+          isActive: p("/report/sale*"),
         },
         {
           title: "Laporan Pembelian",
-          url: "/report/purchases",
+          url: "/report/purchase",
           icon: ChartNoAxesCombinedIcon,
+          isActive: p("/report/purchase*"),
         },
         {
           title: "Laporan Stok",
           url: "/report/stock",
           icon: ClipboardListIcon,
+          isActive: p("/report/stock*"),
         },
         {
           title: "Laporan Laba Rugi",
           url: "/report/profit-loss",
           icon: WalletIcon,
+          isActive: p("/report/profit-loss*"),
         },
       ],
     },
@@ -94,10 +133,11 @@
           title: "Akun",
           url: "/account",
           icon: UserIcon,
+          isActive: p("/account"),
         },
       ],
     },
-  ];
+  ]);
 </script>
 
 <Sidebar.Group>
@@ -106,12 +146,14 @@
     <Sidebar.Menu class="mb-3">
       {#each nav.menus as menu (menu.title)}
         <Sidebar.MenuItem>
-          <Sidebar.MenuButton>
-            {#if menu.icon}
-              <menu.icon class="size-4 text-muted-foreground" />
-            {/if}
-            <span>{menu.title}</span>
-          </Sidebar.MenuButton>
+          <a href={menu.url == "/" ? "/admin" : `/admin${menu.url}`}>
+            <Sidebar.MenuButton isActive={menu.isActive} class="cursor-pointer">
+              {#if menu.icon}
+                <menu.icon class="size-4 text-muted-foreground" />
+              {/if}
+              <span>{menu.title}</span>
+            </Sidebar.MenuButton>
+          </a>
         </Sidebar.MenuItem>
       {/each}
     </Sidebar.Menu>
