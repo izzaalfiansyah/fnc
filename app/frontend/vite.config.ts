@@ -20,6 +20,6 @@ export default defineConfig({
     })
   ],
   ssr: {
-    noExternal: ['bits-ui', "@tabler/icons-svelte"]
+    noExternal: ['bits-ui', "@tanstack/svelte-table"]
   }
 });

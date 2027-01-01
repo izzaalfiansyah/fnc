@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AdminPanel from "#lib/components/admin/admin-panel.svelte";
+  import AdminPanel from "#lib/components/admin/panel/admin-panel.svelte";
 </script>
 
 <AdminPanel breadcrumbs={[["Data Produk"]]}></AdminPanel>
