@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	"fnc/core/contract"
-	"fnc/shared/util/api"
+	"fnc/internal/core/contract"
+	"fnc/internal/shared/util/api"
 
 	"github.com/danielgtaylor/huma/v2"
 )

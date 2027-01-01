@@ -8,7 +8,7 @@ import (
 	"time"
 	"uuid"
 
-	"fnc/core/logger"
+	"fnc/internal/core/logger"
 
 	"github.com/gin-gonic/gin"
 )

@@ -1,9 +1,9 @@
 package util
 
 import (
-	"fnc/core/config"
-	"fnc/core/logger"
-	"fnc/infra/db"
+	"fnc/internal/core/config"
+	"fnc/internal/core/logger"
+	"fnc/internal/infra/db"
 )
 
 func Lifespan() {

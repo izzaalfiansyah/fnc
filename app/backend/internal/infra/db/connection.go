@@ -3,7 +3,7 @@ package db
 import (
 	"fmt"
 
-	"fnc/core/config"
+	"fnc/internal/core/config"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"

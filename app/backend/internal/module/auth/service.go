@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"fnc/infra/db"
-	"fnc/shared/util/password"
+	"fnc/internal/infra/db"
+	"fnc/internal/shared/util/password"
 
 	"github.com/golang-jwt/jwt/v5"
 	"gorm.io/gorm"

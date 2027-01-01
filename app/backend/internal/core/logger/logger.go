@@ -4,7 +4,7 @@ import (
 	"log/slog"
 	"os"
 
-	"fnc/core/config"
+	"fnc/internal/core/config"
 )
 
 var Logger *slog.Logger

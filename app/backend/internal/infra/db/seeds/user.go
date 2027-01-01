@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"fnc/core/config"
-	"fnc/infra/db"
-	"fnc/shared/util/password"
+	"fnc/internal/core/config"
+	"fnc/internal/infra/db"
+	"fnc/internal/shared/util/password"
 
 	"gorm.io/gorm"
 )

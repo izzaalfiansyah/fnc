@@ -3,10 +3,10 @@ package router
 import (
 	"io"
 
-	"fnc/core/config"
-	"fnc/core/middleware"
-	"fnc/module/auth"
-	"fnc/module/health"
+	"fnc/internal/core/config"
+	"fnc/internal/core/middleware"
+	"fnc/internal/module/auth"
+	"fnc/internal/module/health"
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humagin"

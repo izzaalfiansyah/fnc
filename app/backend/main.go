@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"net/http"
 
-	"fnc/core/config"
-	"fnc/core/logger"
-	"fnc/core/router"
-	"fnc/shared/util"
+	"fnc/internal/core/config"
+	"fnc/internal/core/logger"
+	"fnc/internal/core/router"
+	"fnc/internal/shared/util"
 )
 
 func main() {
